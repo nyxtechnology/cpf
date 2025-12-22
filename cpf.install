@@ -26,14 +26,14 @@ function cpf_requirements($phase) {
       $requirements['mask_plugin'] = [
         'title' => t('jQuery Mask Plugin'),
         'description' => $description,
-        'severity' => REQUIREMENT_OK,
+        'severity' => defined('REQUIREMENT_OK') ? REQUIREMENT_OK : 0,
       ];
     }
     else {
       $requirements['mask_plugin'] = [
         'title' => t('jQuery Mask Plugin'),
         'description' => t('jQuery Mask Plugin library not found. Please consult the README.md for installation instructions.'),
-        'severity' => REQUIREMENT_ERROR,
+        'severity' => defined('REQUIREMENT_ERROR') ? REQUIREMENT_ERROR : 2,
       ];
     }
   }
