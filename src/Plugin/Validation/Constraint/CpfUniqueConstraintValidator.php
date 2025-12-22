@@ -24,6 +24,7 @@ class CpfUniqueConstraintValidator extends ConstraintValidator {
     $id = (int) $entity->id();
 
     $query = \Drupal::entityQuery($entity_type_id)
+      ->accessCheck(FALSE)
       ->condition($id_key, $id, '<>')
       ->condition($field_name, $value);
 

@@ -13,15 +13,11 @@ function cpf_requirements($phase) {
 
   // Check to see if the jQuery Mask Plugin library is available.
   if ($phase == 'runtime') {
-    $library = libraries_detect('mask_plugin');
+    $library_discovery = \Drupal::service('library.discovery');
+    $library = $library_discovery->getLibraryByName('cpf', 'mask_plugin');
 
-    if ($library && !empty($library['installed'])) {
-      if ($library['version']) {
-        $description = t('Version %i installed', ['%i' => $library['version']]);
-      }
-      else {
-        $description = t('Unable to detect version.');
-      }
+    if ($library) {
+      $description = t('Library is available.');
 
       $requirements['mask_plugin'] = [
         'title' => t('jQuery Mask Plugin'),
