@@ -25,7 +25,7 @@ class CpfUniqueConstraint extends Constraint {
   /**
    * {@inheritdoc}
    */
-  public function validatedBy() {
+  public function validatedBy(): string {
     return '\Drupal\cpf\Plugin\Validation\Constraint\CpfUniqueConstraintValidator';
   }
 
